@@ -7,7 +7,7 @@ export const Contact = () => {
     const context = useContext(Context);
     const navigate = useNavigate();
 
-    // Verificación de seguridad para asegurar que el contexto está listo
+    
     const store = context ? context.store : { contactos: [] };
     const actions = context ? context.actions : null;
 

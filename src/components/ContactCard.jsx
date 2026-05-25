@@ -14,14 +14,14 @@ export const ContactCard = ({ contacto }) => {
     };
 
     const handleEditar = () => {
-        // Redirigimos a la vista de edición pasando el contacto en el estado de la ruta
+        
         navigate(`/edit/${contacto.id}`, { state: { contacto } });
     };
 
     return (
         <li className="list-group-item p-4">
             <div className="row w-100 align-items-center">
-                {/* Imagen por defecto de perfil */}
+             
                 <div className="col-12 col-sm-6 col-md-3 text-center mb-3 mb-md-0">
                     <img
                         src="https://images.pexels.com/photos/712513/pexels-photo-712513.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
@@ -31,7 +31,7 @@ export const ContactCard = ({ contacto }) => {
                     />
                 </div>
                 
-                {/* Detalles del Contacto */}
+                
                 <div className="col-12 col-sm-6 col-md-6 text-center text-sm-start">
                     <h5 className="mb-2 text-dark font-weight-bold">{contacto.name}</h5>
                     <p className="text-muted mb-1">
@@ -48,7 +48,7 @@ export const ContactCard = ({ contacto }) => {
                     </p>
                 </div>
 
-                {/* Acciones (Editar / Eliminar) */}
+                
                 <div className="col-12 col-md-3 text-center text-md-end mt-3 mt-md-0">
                     <button className="btn btn-outline-secondary me-2 btn-sm" onClick={handleEditar}>
                         <i className="fas fa-pencil-alt"></i>

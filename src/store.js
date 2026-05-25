@@ -24,7 +24,7 @@ export const actionCreators = (getStore, getActions, setStore) => {
             try {
                 const respuesta = await fetch(`https://playground.4geeks.com/contact/agendas/${store.agenda}/contacts`);
                 
-                // Si la agenda no existe (404), procedemos a crearla una sola vez
+                
                 if (respuesta.status === 404) {
                     console.log("La agenda no existe. Intentando crear agenda...");
                     await acciones.crearAgenda();
@@ -53,7 +53,7 @@ export const actionCreators = (getStore, getActions, setStore) => {
                 
                 if (respuesta.ok || respuesta.status === 201) {
                     console.log("Agenda creada con éxito en el servidor.");
-                    // Realizamos una única petición de control una vez creada la agenda
+                    
                     const verificar = await fetch(`https://playground.4geeks.com/contact/agendas/${store.agenda}/contacts`);
                     if (verificar.ok) {
                         const datos = await verificar.json();
