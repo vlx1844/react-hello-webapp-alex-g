@@ -1,30 +1,47 @@
-// Import necessary components and functions from react-router-dom.
+import React, { useState, useEffect, useRef } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Contact } from "./pages/Contact";
+import { AddContact } from "./pages/AddContact";
+import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
+import mainContext, { storeReducer, initialStore } from "./store.js";
 
-import {
-    createBrowserRouter,
-    createRoutesFromElements,
-    Route,
-} from "react-router-dom";
-import { Layout } from "./pages/Layout";
-import { Home } from "./pages/Home";
-import { Single } from "./pages/Single";
-import { Demo } from "./pages/Demo";
+// Creamos el contexto global
+export const Context = React.createContext(null);
 
-export const router = createBrowserRouter(
-    createRoutesFromElements(
-    // CreateRoutesFromElements function allows you to build route elements declaratively.
-    // Create your routes here, if you want to keep the Navbar and Footer in all views, add your new routes inside the containing Route.
-    // Root, on the contrary, create a sister Route, if you have doubts, try it!
-    // Note: keep in mind that errorElement will be the default page when you don't get a route, customize that page to make your project more attractive.
-    // Note: The child paths of the Layout element replace the Outlet component with the elements contained in the "element" attribute of these child paths.
+const Layout = () => {
+    // Inicializamos el estado global único de la aplicación
+    const [state, setState] = useState(() => initialStore());
+    
+    // Usamos useRef para mantener las acciones estables y evitar bucles infinitos
+    const actionsRef = useRef({});
 
-      // Root Route: All navigation will start from here.
-      <Route path="/" element={<Layout />} errorElement={<h1>Not found!</h1>} >
+    // Sincronizamos las funciones internas con el objeto contenedor de acciones
+    if (Object.keys(actionsRef.current).length === 0) {
+        const setStore = (action) => {
+            setState(prevState => storeReducer(prevState, action));
+        };
+        const getStore = () => state;
+        const getActions = () => actionsRef.current;
 
-        {/* Nested Routes: Defines sub-routes within the BaseHome component. */}
-        <Route path= "/" element={<Home />} />
-        <Route path="/single/:theId" element={ <Single />} />  {/* Dynamic route for single items */}
-        <Route path="/demo" element={<Demo />} />
-      </Route>
-    )
-);
+        const contextualizedStore = mainContext({ getStore, getActions, setStore });
+        actionsRef.current = contextualizedStore.actions;
+    }
+
+    return (
+        <Context.Provider value={{ store: state, actions: actionsRef.current }}>
+            <BrowserRouter>
+                <Navbar />
+                <Routes>
+                    <Route path="/" element={<Contact />} />
+                    <Route path="/add" element={<AddContact />} />
+                    <Route path="/edit/:id" element={<AddContact />} />
+                    <Route path="*" element={<h1 className="p-5 text-center">404 - Not Found</h1>} />
+                </Routes>
+                <Footer />
+            </BrowserRouter>
+        </Context.Provider>
+    );
+};
+
+export default Layout;
